@@ -1,0 +1,211 @@
+<!doctype html>
+<html
+  lang="es"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio | Molitalia Store</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <nav class="navbar-custom">
+      <div
+        class="d-flex align-items-center justify-content-between flex-wrap gap-3"
+      >
+        <a th:href="@{/}" class="logo">
+          <strong>MOLITALIA</strong><br />
+          <small>STORE</small>
+        </a>
+
+        <div class="d-flex align-items-center">
+          <a th:href="@{/}" class="nav-link active">Inicio</a>
+          <a th:href="@{/catalogo}" class="nav-link">Catálogo</a>
+          <a
+            th:href="@{/admin}"
+            class="nav-link"
+            sec:authorize="hasRole('ADMIN')"
+            style="color: var(--rojo); font-weight: bold"
+            >⚙️ Admin</a
+          >
+          <a
+            th:href="@{/cuenta}"
+            class="nav-link"
+            sec:authorize="!isAuthenticated()"
+            >Mi cuenta</a
+          >
+          <form
+            th:action="@{/logout}"
+            method="post"
+            class="d-inline"
+            sec:authorize="isAuthenticated()"
+          >
+            <button
+              type="submit"
+              class="nav-link"
+              style="border: none; background: transparent; cursor: pointer"
+            >
+              Cerrar Sesión
+            </button>
+          </form>
+          <a th:href="@{/carrito}" class="nav-link"
+            >Carrito<span class="cart-count"></span
+          ></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+          <div>
+            <h1>Compra fácil, rápida y segura</h1>
+            <p>Tus productos favoritos en un solo lugar.</p>
+            <a th:href="@{/catalogo}" class="btn-red">Ver Catálogo</a>
+          </div>
+        </div>
+
+        <!-- Categorías -->
+        <h2 class="section-title">Explorar por Categoría</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-md-3">
+            <a th:href="@{/catalogo}" class="category-btn d-block text-center"
+              >🛒 Abarrotes</a
+            >
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <a th:href="@{/catalogo}" class="category-btn d-block text-center"
+              >🍬 Golosinas</a
+            >
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <a th:href="@{/catalogo}" class="category-btn d-block text-center"
+              >🐾 Mascotas</a
+            >
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <a th:href="@{/catalogo}" class="category-btn d-block text-center"
+              >🔥 Ofertas</a
+            >
+          </div>
+        </div>
+
+        <!-- Productos Destacados -->
+        <h2 class="section-title">Productos Destacados</h2>
+
+        <div class="row g-4" th:if="${not #lists.isEmpty(productosDestacados)}">
+          <div
+            th:each="prod : ${productosDestacados}"
+            class="col-md-3 col-sm-6"
+          >
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  th:src="@{/img/{img}.webp(img=${prod.imagen})}"
+                  th:alt="${prod.nombre}"
+                />
+              </div>
+              <h3 class="product-name" th:text="${prod.nombre}"></h3>
+              <div class="product-bottom">
+                <span class="price" th:text="'S/ ' + ${prod.precio}"></span>
+                <button
+                  type="button"
+                  class="btn-red product-btn"
+                  th:attr="data-id=${prod.id}"
+                  onclick="agregarAlCarrito(this)"
+                >
+                  Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensaje cuando no hay productos -->
+        <div
+          th:if="${#lists.isEmpty(productosDestacados)}"
+          class="col-12 text-center py-4"
+        >
+          <p class="text-muted">
+            No hay productos destacados aún. ¡Agrega algunos desde el panel de
+            Administración!
+          </p>
+          <a th:href="@{/admin}" class="btn-red mt-2">Ir a Administración</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- SECCIÓN: ZONAS DE ENTREGA -->
+    <section class="delivery-section">
+      <div class="container">
+        <h2 class="section-title">📍 Zonas de Entrega</h2>
+        <p class="text-center mb-4">
+          Realizamos envíos a los principales distritos de Arequipa 🚚
+        </p>
+
+        <div class="row">
+          <div class="col-md-7">
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124556.94353605662!2d-71.5648787453125!3d-16.409043949999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9125d94c5ec3d339%3A0x6055038180c46181!2sArequipa%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1730000000000!5m2!1ses!2spe"
+                width="100%"
+                height="350"
+                style="border: 0; border-radius: 12px"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="col-md-5">
+            <div class="coverage-box">
+              <h3 class="mb-3">✅ Brindamos Servicios a:</h3>
+              <ul class="coverage-list">
+                <li><strong>Arequipa</strong></li>
+                <li><strong>Cajamarca</strong></li>
+                <li><strong>Lima</strong></li>
+                <li><strong>Piura</strong></li>
+                <li><strong>Tacna</strong></li>
+                <li><strong>Ayacucho</strong></li>
+                <li><strong>Cuzco</strong></li>
+                <li><strong>Trujillo</strong></li>
+              </ul>
+
+              <div class="delivery-note mt-4">
+                <p><strong>🕒 Atención:</strong> 24 / 7</p>
+                <p>
+                  <strong>💰 Costo de envío:</strong> S/ 5.00 (gratis en compras
+                  mayores a S/ 50.00)
+                </p>
+                <p class="text-muted small">
+                  * Para otros distritos consulta disponibilidad antes de pagar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <span>Molitalia Store · Propuesta académica</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast-custom"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
+  </body>
+</html>

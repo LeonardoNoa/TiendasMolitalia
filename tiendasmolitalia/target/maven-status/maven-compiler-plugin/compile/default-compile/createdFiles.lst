@@ -1,0 +1,10 @@
+com\grupo8\tiendasmolitalia\model\ItemCarrito.class
+com\grupo8\tiendasmolitalia\model\Usuario.class
+com\grupo8\tiendasmolitalia\repository\UsuarioRepository.class
+com\grupo8\tiendasmolitalia\service\UsuarioService.class
+com\grupo8\tiendasmolitalia\TiendasmolitaliaApplication.class
+com\grupo8\tiendasmolitalia\repository\ProductoRepository.class
+com\grupo8\tiendasmolitalia\config\SecurityConfig.class
+com\grupo8\tiendasmolitalia\service\ProductoService.class
+com\grupo8\tiendasmolitalia\controller\PaginaController.class
+com\grupo8\tiendasmolitalia\model\Producto.class
